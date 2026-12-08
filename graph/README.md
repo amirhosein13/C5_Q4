@@ -63,3 +63,28 @@ at least one; `validator-sub3` requires one with vertex 0 isolated; `validator-s
 `checker/checker.cpp` (no testlib; CMS protocol: `checker input correct_output contestant_output`,
 score on stdout, message on stderr). It checks the grader's output secret, 0/1 tokens, symmetry,
 zero diagonal, and recomputes every `A[i][j]`. `checker/test_checker.sh` tests it on 13 correct/wrong outputs.
+
+## Solutions and verdicts (all verified with `tps invoke`; ✓ = correct, WA, TLE)
+
+| Solution | samples | sub1 (8) | sub2 (12) | sub3 (15) | sub4 (25) | full (40) | Score |
+|---|---|---|---|---|---|---|---|
+| model.cpp | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 100 |
+| correct_guess_d0.cpp | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 100 |
+| brute.cpp (stress reference) | ✓ | ✓ | TLE | TLE | TLE | TLE | 8 |
+| sub2_fbrute.cpp | ✓ | ✓ | ✓ | TLE | TLE | TLE | 20 |
+| sub3_isolated.cpp | WA | WA | WA | ✓ | WA | WA | 15 |
+| sub4_generic.cpp | WA | WA | WA | WA | ✓ | WA | 25 |
+| wa_sub3_int_overflow.cpp | WA | WA | WA | WA | WA | WA | 0 |
+| wa_f1zero.cpp | ✓ | ✓ | WA | ✓ | ✓ | WA | 48 |
+| wa_f1one.cpp | ✓ | ✓ | WA | WA | ✓ | WA | 33 |
+| wa_Klo.cpp | ✓ | ✓ | WA | WA | ✓ | WA | 33 |
+| wa_Khi.cpp | ✓ | ✓ | WA | WA | ✓ | WA | 33 |
+| wa_noverify.cpp | ✓ | ✓ | WA | WA | ✓ | WA | 33 |
+| wa_mod_negative.cpp | ✓ | ✓ | WA | ✓ | WA | WA | 23 |
+| wa_ignore_f.cpp | WA | ✓ | WA | ✓ | WA | WA | 23 |
+| wa_offbyone_P.cpp | WA | ✓ | WA | WA | WA | WA | 8 |
+| wa_small_n5.cpp | ✓ | WA | WA | ✓ | ✓ | WA | 40 |
+| tle_rebuild_table.cpp | ✓ | ✓ | ✓ | ✓ | ✓ | TLE | 60 |
+| tle_cubic.cpp | ✓ | ✓ | ✓ | TLE | TLE | TLE | 20 |
+
+Timing: model ≤ 0.07 s on every test (TL 1 s); all TLE solutions run past the 3 s hard limit.
