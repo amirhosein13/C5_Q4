@@ -1,0 +1,11 @@
+{
+    "global_validators": ["validator.cpp"],
+    "subtasks": {
+        "samples": { "index": 0, "score": 0,  "validators": [] },
+        "sub1":    { "index": 1, "score": 8,  "validators": ["validator-sub1.cpp"] },
+        "sub2":    { "index": 2, "score": 12, "validators": ["validator-sub2.cpp"] },
+        "sub3":    { "index": 3, "score": 15, "validators": ["validator-sub3.cpp"] },
+        "sub4":    { "index": 4, "score": 25, "validators": ["validator-sub4.cpp"] },
+        "full":    { "index": 5, "score": 40, "validators": [] }
+    }
+}

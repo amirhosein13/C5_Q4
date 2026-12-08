@@ -1,0 +1,12 @@
+{
+    "name": "graph",
+    "code": "graph",
+    "title": "Graph Reconstruction",
+    "type": "Batch",
+    "has_grader": true,
+    "java_enabled": false,
+    "python_enabled": false,
+    "time_limit": 1.0,
+    "memory_limit": 256,
+    "description": "Reconstruct a graph from edge counts after deleting vertex pairs"
+}

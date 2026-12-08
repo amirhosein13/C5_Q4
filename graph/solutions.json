@@ -1,0 +1,20 @@
+{
+    "model.cpp": { "verdict": "model_solution" },
+    "correct_guess_d0.cpp": { "verdict": "correct" },
+    "brute.cpp": { "verdict": "time_limit", "except": { "samples": "correct", "sub1": "correct" } },
+    "sub2_fbrute.cpp": { "verdict": "time_limit", "except": { "samples": "correct", "sub1": "correct", "sub2": "correct" } },
+    "sub3_isolated.cpp": { "verdict": "incorrect", "except": { "sub3": "correct" } },
+    "wa_sub3_int_overflow.cpp": { "verdict": "incorrect" },
+    "sub4_generic.cpp": { "verdict": "incorrect", "except": { "sub4": "correct" } },
+    "wa_f1zero.cpp": { "verdict": "correct", "except": { "sub2": "incorrect", "full": "incorrect" } },
+    "wa_f1one.cpp": { "verdict": "correct", "except": { "sub2": "incorrect", "sub3": "incorrect", "full": "incorrect" } },
+    "wa_Klo.cpp": { "verdict": "correct", "except": { "sub2": "incorrect", "sub3": "incorrect", "full": "incorrect" } },
+    "wa_Khi.cpp": { "verdict": "correct", "except": { "sub2": "incorrect", "sub3": "incorrect", "full": "incorrect" } },
+    "wa_mod_negative.cpp": { "verdict": "incorrect", "except": { "sub1": "correct" } },
+    "wa_offbyone_P.cpp": { "verdict": "incorrect", "except": { "sub1": "correct" } },
+    "wa_small_n5.cpp": { "verdict": "correct", "except": { "sub1": "incorrect", "sub2": "incorrect", "full": "incorrect" } },
+    "wa_noverify.cpp": { "verdict": "correct", "except": { "sub2": "incorrect", "sub3": "incorrect", "full": "incorrect" } },
+    "wa_ignore_f.cpp": { "verdict": "incorrect", "except": { "sub1": "correct", "sub3": "correct" } },
+    "tle_rebuild_table.cpp": { "verdict": "correct", "except": { "full": "time_limit" } },
+    "tle_cubic.cpp": { "verdict": "time_limit", "except": { "samples": "correct", "sub1": "correct", "sub2": "correct" } }
+}

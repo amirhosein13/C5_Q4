@@ -1,0 +1,49 @@
+CMS Admin panel values for task "graph"
+=======================================
+
+[Task page]
+Name (short name)           : graph
+Title                        : Graph Reconstruction        (Persian: بازسازی گراف)
+Statements                   : fa -> statement-fa.pdf ; en -> statement.pdf   (primary: fa)
+Attachments                  : attachments/graph.zip  (or the individual files in attachments/)
+Submission format            : graph.%l        (old CMS versions: ["graph.%l"])
+Score mode                   : sum over each subtask of the best result across submissions  (IOI style)
+Token mode                   : Tokens disabled
+Score precision              : 0
+Feedback level (CMS >= 1.5)  : Restricted
+Max submissions / min interval: optional (e.g. 50 submissions, 60 s interval)
+
+[Dataset "Default"]
+Time limit                   : 1 (seconds)      model solution runs in <= 0.1 s on every test
+Memory limit                 : 256 (MiB)        if the field is in bytes: 268435456
+Task type                    : Batch
+  Compilation                : Submissions are compiled with a grader   (value: grader)
+  Input file name            : (empty)  -> stdin
+  Output file name           : (empty)  -> stdout
+  Output evaluation          : Outputs are compared using a comparator  (value: comparator)
+Score type                   : GroupMin
+Score type parameters        : (copy exactly from score_type.txt)
+[[0, "^00-[0-9]+$"], [8, "^01-[0-9]+$"], [12, "^0[0-2]-[0-9]+$"], [15, "^03-[0-9]+$"], [25, "^04-[0-9]+$"], [40, "^0[0-5]-[0-9]+$"]]
+
+Managers (exact file names):
+  checker      <- cms_upload/checker            (static binary; CMS protocol: score on stdout, message on stderr)
+  grader.cpp   <- cms_upload/managers/grader.cpp (judge grader, has the output secret)
+  graph.h      <- cms_upload/managers/graph.h
+
+Testcases: "Add multiple testcases"
+  Archive          : tests.zip
+  Input template   : *.in
+  Output template  : *.out
+  Public           : recommended ON for all tests (IOI-style full subtask feedback);
+                     otherwise make only 00-01 public
+  Expected count   : 69
+
+Languages: C++ (C++17 / g++). Only a C++ grader is provided.
+
+Subtasks
+  0 samples   0 pts  00-01
+  1 sub1      8 pts  n <= 6, T <= 20
+  2 sub2     12 pts  n <= 15, T <= 20            (includes samples + sub1)
+  3 sub3     15 pts  n >= 7, vertex 0 isolated in some valid graph
+  4 sub4     25 pts  n >= 7, generic (vertex 0 has neighbour & non-neighbour; 1..n-1 has edge & non-edge)
+  5 full     40 pts  no extra constraints        (includes everything)

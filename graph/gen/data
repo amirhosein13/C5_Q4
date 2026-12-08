@@ -1,0 +1,86 @@
+# gen -T <tests, 0 = fill the n^2 budget> -nmin -nmax -type <graph on 1..n-1> -v0 <edges of vertex 0> [-p] [-q] [-generic 1] -seed
+# types: rand complete empty nearcomp nearempty split star bip matching cycle regular mix
+# v0   : iso full rand one allbutone mix
+
+@subtask samples
+copy ../public/examples/01.in
+
+@subtask sub1
+gen -T 20 -nmin 4 -nmax 4 -type mix -v0 mix -seed s1-1
+gen -T 20 -nmin 5 -nmax 5 -type mix -v0 mix -seed s1-2
+gen -T 20 -nmin 6 -nmax 6 -type mix -v0 mix -seed s1-3
+gen -T 20 -nmin 6 -nmax 6 -type rand -v0 rand -seed s1-4
+gen -T 20 -nmin 6 -nmax 6 -type rand -v0 rand -p 300 -q 700 -seed s1-5
+gen -T 20 -nmin 4 -nmax 6 -type complete -v0 mix -seed s1-6
+gen -T 20 -nmin 4 -nmax 6 -type empty -v0 mix -seed s1-7
+gen -T 20 -nmin 6 -nmax 6 -type split -v0 rand -seed s1-8
+gen -T 20 -nmin 5 -nmax 6 -type rand -v0 rand -p 800 -q 200 -seed s1-9
+gen -T 1 -nmin 4 -nmax 4 -type empty -v0 iso -seed s1-10
+gen -T 1 -nmin 6 -nmax 6 -type complete -v0 full -seed s1-11
+
+@subtask sub2
+@include samples sub1
+gen -T 20 -nmin 7 -nmax 15 -type rand -v0 rand -seed s2-1
+gen -T 20 -nmin 7 -nmax 15 -type mix -v0 mix -seed s2-2
+gen -T 20 -nmin 15 -nmax 15 -type rand -v0 rand -seed s2-3
+gen -T 20 -nmin 7 -nmax 15 -type complete -v0 iso -seed s2-4
+gen -T 20 -nmin 7 -nmax 15 -type empty -v0 full -seed s2-5
+gen -T 20 -nmin 7 -nmax 15 -type complete -v0 full -seed s2-6
+gen -T 20 -nmin 7 -nmax 15 -type empty -v0 iso -seed s2-7
+gen -T 20 -nmin 4 -nmax 15 -type mix -v0 mix -seed s2-8
+gen -T 20 -nmin 6 -nmax 6 -type rand -v0 rand -seed s2-9
+gen -T 20 -nmin 15 -nmax 15 -type rand -v0 iso -p 900 -seed s2-10
+gen -T 20 -nmin 15 -nmax 15 -type rand -v0 full -p 100 -seed s2-11
+gen -T 20 -nmin 7 -nmax 7 -type mix -v0 mix -seed s2-12
+gen -T 20 -nmin 7 -nmax 15 -type regular -v0 rand -p 400 -seed s2-13
+gen -T 20 -nmin 7 -nmax 15 -type mix -v0 rand -generic 1 -seed s2-14
+
+@subtask sub3
+gen -T 0 -nmin 7 -nmax 30 -type mix -v0 iso -seed s3-1
+gen -T 0 -nmin 7 -nmax 7 -type mix -v0 iso -seed s3-2
+gen -T 1 -nmin 1000 -nmax 1000 -type rand -v0 iso -seed s3-3
+gen -T 1 -nmin 1000 -nmax 1000 -type complete -v0 iso -seed s3-4
+gen -T 1 -nmin 1000 -nmax 1000 -type empty -v0 iso -seed s3-5
+gen -T 1 -nmin 1000 -nmax 1000 -type nearcomp -v0 iso -p 1 -seed s3-6
+gen -T 1 -nmin 1000 -nmax 1000 -type rand -v0 iso -p 950 -seed s3-7
+gen -T 2 -nmin 700 -nmax 774 -type rand -v0 iso -p 990 -seed s3-8
+gen -T 0 -nmin 7 -nmax 1000 -type mix -v0 iso -seed s3-9
+gen -T 0 -nmin 7 -nmax 60 -type complete -v0 iso -seed s3-10
+gen -T 0 -nmin 7 -nmax 60 -type empty -v0 iso -seed s3-11
+gen -T 0 -nmin 50 -nmax 200 -type rand -v0 iso -p 50 -seed s3-12
+gen -T 1 -nmin 1000 -nmax 1000 -type nearempty -v0 iso -p 1 -seed s3-13
+
+@subtask sub4
+gen -T 0 -nmin 7 -nmax 30 -type rand -v0 rand -generic 1 -seed s4-1
+gen -T 0 -nmin 7 -nmax 7 -type mix -v0 mix -generic 1 -seed s4-2
+gen -T 1 -nmin 1000 -nmax 1000 -type rand -v0 rand -generic 1 -seed s4-3
+gen -T 1 -nmin 1000 -nmax 1000 -type nearcomp -v0 one -p 1 -generic 1 -seed s4-4
+gen -T 1 -nmin 1000 -nmax 1000 -type nearempty -v0 allbutone -p 1 -generic 1 -seed s4-5
+gen -T 1 -nmin 1000 -nmax 1000 -type rand -v0 rand -p 990 -q 10 -generic 1 -seed s4-6
+gen -T 1 -nmin 1000 -nmax 1000 -type rand -v0 rand -p 10 -q 990 -generic 1 -seed s4-7
+gen -T 0 -nmin 7 -nmax 1000 -type mix -v0 mix -generic 1 -seed s4-8
+gen -T 0 -nmin 7 -nmax 40 -type regular -v0 rand -p 500 -generic 1 -seed s4-9
+gen -T 0 -nmin 7 -nmax 40 -type split -v0 rand -generic 1 -seed s4-10
+gen -T 2 -nmin 700 -nmax 774 -type bip -v0 rand -p 700 -generic 1 -seed s4-11
+gen -T 0 -nmin 7 -nmax 12 -type mix -v0 one -generic 1 -seed s4-12
+gen -T 0 -nmin 7 -nmax 12 -type mix -v0 allbutone -generic 1 -seed s4-13
+gen -T 1 -nmin 1000 -nmax 1000 -type star -v0 rand -generic 1 -seed s4-14
+
+@subtask full
+@include samples sub1 sub2 sub3 sub4
+gen -T 0 -nmin 4 -nmax 4 -type mix -v0 mix -seed s5-1
+gen -T 0 -nmin 6 -nmax 6 -type mix -v0 mix -seed s5-2
+gen -T 0 -nmin 4 -nmax 6 -type mix -v0 mix -seed s5-3
+gen -T 0 -nmin 5 -nmax 5 -type mix -v0 mix -seed s5-4
+gen -T 1 -nmin 1000 -nmax 1000 -type complete -v0 full -seed s5-5
+gen -T 1 -nmin 1000 -nmax 1000 -type empty -v0 full -seed s5-6
+gen -T 1 -nmin 1000 -nmax 1000 -type rand -v0 full -seed s5-7
+gen -T 0 -nmin 7 -nmax 60 -type complete -v0 full -seed s5-8
+gen -T 0 -nmin 7 -nmax 60 -type empty -v0 full -seed s5-9
+gen -T 0 -nmin 4 -nmax 1000 -type mix -v0 mix -seed s5-10
+gen -T 0 -nmin 7 -nmax 20 -type mix -v0 mix -seed s5-11
+gen -T 2 -nmin 700 -nmax 774 -type rand -v0 full -p 990 -seed s5-12
+gen -T 0 -nmin 7 -nmax 12 -type regular -v0 mix -seed s5-13
+gen -T 0 -nmin 4 -nmax 30 -type mix -v0 mix -seed s5-14
+gen -T 1 -nmin 1000 -nmax 1000 -type nearcomp -v0 full -p 1 -seed s5-15
+gen -T 0 -nmin 7 -nmax 1000 -type mix -v0 full -seed s5-16
